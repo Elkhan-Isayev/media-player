@@ -1,25 +1,35 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net6.0-windows</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
-    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="img\folder.png" />
-    <None Remove="img\restart.png" />
-    <None Remove="img\start.png" />
-    <None Remove="img\stop.png" />
-    <None Remove="img\wall.jpg" />
+    <AvaloniaResource Include="img/**" />
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="img\folder.png" />
-    <Resource Include="img\restart.png" />
-    <Resource Include="img\start.png" />
-    <Resource Include="img\stop.png" />
-    <Resource Include="img\wall.jpg" />
+    <PackageReference Include="Avalonia" Version="11.3.18" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.18" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.18" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.18" />
+    <PackageReference Include="LibVLCSharp" Version="3.10.0" />
+    <PackageReference Include="LibVLCSharp.Avalonia" Version="3.10.0" />
   </ItemGroup>
+
+  <!-- libVLC native runtime.
+       Windows: bundled via NuGet (self-contained, no install needed).
+       macOS/Linux: provided by a system VLC install and located at runtime
+       (see Program.InitializeLibVlc). The macOS NuGet native package is an
+       outdated x86_64-only build, so it is intentionally not referenced. -->
+  <ItemGroup>
+    <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.23.1" Condition="$([MSBuild]::IsOSPlatform('Windows'))" />
+  </ItemGroup>
+
 </Project>
