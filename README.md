@@ -28,9 +28,9 @@ It runs on **macOS, Windows and Linux** and plays both audio and video.
 ## Run
 
 ```bash
-git clone https://github.com/IsElxan/wpf-media-player.git
-cd wpf-media-player
-dotnet run --project MediaPlayer
+git clone https://github.com/Elkhan-Isayev/media-player.git
+cd media-player
+dotnet run --project src/MediaPlayer
 ```
 
 ## Build a release
@@ -38,9 +38,9 @@ dotnet run --project MediaPlayer
 ```bash
 dotnet build -c Release
 # or a self-contained, single-file build for your platform:
-dotnet publish MediaPlayer -c Release -r osx-arm64   --self-contained
-dotnet publish MediaPlayer -c Release -r win-x64     --self-contained
-dotnet publish MediaPlayer -c Release -r linux-x64   --self-contained
+dotnet publish src/MediaPlayer -c Release -r osx-arm64   --self-contained
+dotnet publish src/MediaPlayer -c Release -r win-x64     --self-contained
+dotnet publish src/MediaPlayer -c Release -r linux-x64   --self-contained
 ```
 
 Replace the `-r` runtime identifier with the target you need
@@ -50,11 +50,11 @@ Replace the `-r` runtime identifier with the target you need
 
 | Path | Purpose |
 | --- | --- |
-| `MediaPlayer/Program.cs` | Entry point; initializes libVLC and Avalonia. |
-| `MediaPlayer/App.axaml` | Application + theme. |
-| `MediaPlayer/MainWindow.axaml` | UI layout (video surface + controls). |
-| `MediaPlayer/MainWindow.axaml.cs` | Playback logic. |
-| `MediaPlayer/img/` | Button icons and background. |
+| `src/MediaPlayer/Program.cs` | Entry point; initializes libVLC and Avalonia. |
+| `src/MediaPlayer/App.axaml` | Application + theme. |
+| `src/MediaPlayer/MainWindow.axaml` | UI layout (video surface + controls). |
+| `src/MediaPlayer/MainWindow.axaml.cs` | Playback logic. |
+| `src/MediaPlayer/img/` | Button icons and background. |
 
 ## Tech stack
 
