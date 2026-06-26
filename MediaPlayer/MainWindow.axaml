@@ -1,0 +1,74 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vlc="clr-namespace:LibVLCSharp.Avalonia;assembly=LibVLCSharp.Avalonia"
+        x:Class="MediaPlayer.MainWindow"
+        Title="Media Player"
+        Width="640" Height="520"
+        MinWidth="440" MinHeight="360">
+
+    <Window.Background>
+        <ImageBrush Source="/img/wall.jpg" Stretch="UniformToFill" />
+    </Window.Background>
+
+    <DockPanel Margin="12">
+
+        <!-- Playback controls -->
+        <Border DockPanel.Dock="Bottom"
+                Background="#CC1A1A1A"
+                CornerRadius="8"
+                Padding="14,12"
+                Margin="0,12,0,0">
+            <StackPanel Spacing="12">
+
+                <Slider Name="PositionSlider"
+                        Minimum="0" Maximum="1" Value="0"
+                        ValueChanged="OnPositionChanged" />
+
+                <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto,Auto">
+
+                    <Button Grid.Column="0" Click="OnOpen"
+                            ToolTip.Tip="Open file" Padding="8">
+                        <Image Source="/img/folder.png" Width="26" Height="26" />
+                    </Button>
+
+                    <Button Grid.Column="1" Click="OnPlay" Margin="8,0,0,0"
+                            ToolTip.Tip="Play" Padding="8">
+                        <Image Source="/img/start.png" Width="26" Height="26" />
+                    </Button>
+
+                    <Button Grid.Column="2" Click="OnPause" Margin="8,0,0,0"
+                            ToolTip.Tip="Pause" Padding="8">
+                        <Image Source="/img/stop.png" Width="26" Height="26" />
+                    </Button>
+
+                    <Button Grid.Column="3" Click="OnStop" Margin="8,0,0,0"
+                            ToolTip.Tip="Stop" Padding="8">
+                        <Image Source="/img/restart.png" Width="26" Height="26" />
+                    </Button>
+
+                    <TextBlock Grid.Column="5" Name="TimeText"
+                               Text="0:00 / 0:00"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="0,0,12,0" />
+
+                    <TextBlock Grid.Column="6" Text="Volume"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="0,0,8,0" />
+
+                    <Slider Grid.Column="7" Name="VolumeSlider"
+                            Width="120"
+                            Minimum="0" Maximum="1" Value="1"
+                            ValueChanged="OnVolumeChanged" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Video surface -->
+        <Border Background="Black" CornerRadius="8" ClipToBounds="True">
+            <vlc:VideoView Name="VideoView" />
+        </Border>
+
+    </DockPanel>
+</Window>
